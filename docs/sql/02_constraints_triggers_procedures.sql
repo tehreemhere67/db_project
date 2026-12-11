@@ -1,6 +1,6 @@
 -- =====================================================================
 -- CS 341 Database Systems - Sales and Distribution Order Management System
--- File 2 of 2: CONSTRAINTS, INDEXES, FUNCTIONS, TRIGGERS, STORED PROCEDURES, VIEWS
+-- File 2 of 3: CONSTRAINTS, INDEXES, FUNCTIONS, TRIGGERS, STORED PROCEDURES, VIEWS
 -- Run AFTER 01_schema_dbdesigner.sql, on PostgreSQL 14+.
 -- =====================================================================
 

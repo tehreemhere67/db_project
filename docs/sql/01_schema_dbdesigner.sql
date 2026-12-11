@@ -1,6 +1,6 @@
 -- =====================================================================
 -- CS 341 Database Systems - Sales and Distribution Order Management System
--- File 1 of 2: TABLE STRUCTURE (PostgreSQL)  -- import this into DBDesigner
+-- File 1 of 3: TABLE STRUCTURE (PostgreSQL)  -- import this into DBDesigner
 -- Contains only CREATE TABLE, PRIMARY KEY, FOREIGN KEY, NOT NULL, DEFAULT,
 -- and simple UNIQUE constraints so that DBDesigner can parse it and draw the diagram.
 -- CHECK constraints, composite UNIQUE, indexes, triggers, procedures and views
