@@ -959,9 +959,13 @@ app.get('/api/dashboard', route(async (_req, res) => {
 
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
-  console.error(`${req.method} ${req.originalUrl} failed:`, error);
   const status = databaseErrorStatus(error);
   const message = error instanceof Error ? error.message : String(error);
+  if (status >= 500) {
+    console.error(`${req.method} ${req.originalUrl} failed:`, error);
+  } else {
+    console.warn(`${req.method} ${req.originalUrl} -> ${status}: ${message}`);
+  }
   res.status(status).json({ message });
 });
 
