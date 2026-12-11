@@ -3,6 +3,7 @@ import express from 'express';
 import pg from 'pg';
 
 const { Pool } = pg;
+pg.types.setTypeParser(1082, (value) => value); // Return PostgreSQL DATE as 'YYYY-MM-DD'
 const pool = new Pool();
 const app = express();
 const port = Number(process.env.PORT ?? 3000);
