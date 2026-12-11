@@ -14,26 +14,28 @@ psql -d sales_distribution -v ON_ERROR_STOP=1 -f docs/sql/02_constraints_trigger
 psql -d sales_distribution -v ON_ERROR_STOP=1 -f docs/sql/03_seed_data.sql
 ```
 
-### 2. Start the Express backend (`http://localhost:3000`)
-Copy `server/.env.example` to `server/.env` and set your PostgreSQL credentials, then run:
+### 2. Install dependencies and configure the backend
+From the project root, install the front-end dependencies and then the backend dependencies:
 ```bash
-cd server
 npm install
-npm start
+npm install --prefix server
 ```
-Verify at `http://localhost:3000/api/health`.
 
-### 3. Start the React frontend (`http://localhost:5173`)
+Copy `server/.env.example` to `server/.env` and set your PostgreSQL credentials.
 Create `.env.local` in the project root:
 ```env
 VITE_API_MODE=real
 VITE_API_BASE=/api
 ```
-Then run:
+
+### 3. Start the full stack
+From the project root, run:
 ```bash
-npm install
-npm run dev
+npm run dev:full
 ```
+This starts the Express backend at `http://localhost:3000` and the React frontend at
+`http://localhost:5173` in the same terminal. Verify the backend at
+`http://localhost:3000/api/health`.
 
 *(Omit `.env.local` or set `VITE_API_MODE=mock` to run the UI standalone against the in-memory mock.)*
 
