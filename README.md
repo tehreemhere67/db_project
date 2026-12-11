@@ -4,37 +4,38 @@ CS 341 Database Systems. React application for the PostgreSQL schema in
 `01_schema_dbdesigner.sql` and `02_constraints_triggers_procedures.sql`
 (kept with the project deliverables, not in this folder).
 
-## Run it
+## Run with PostgreSQL (Full Stack)
 
+### 1. Database setup (PostgreSQL 14+)
+```bash
+createdb sales_distribution
+psql -d sales_distribution -v ON_ERROR_STOP=1 -f docs/sql/01_schema_dbdesigner.sql
+psql -d sales_distribution -v ON_ERROR_STOP=1 -f docs/sql/02_constraints_triggers_procedures.sql
+psql -d sales_distribution -v ON_ERROR_STOP=1 -f docs/sql/03_seed_data.sql
+```
+
+### 2. Start the Express backend (`http://localhost:3000`)
+Copy `server/.env.example` to `server/.env` and set your PostgreSQL credentials, then run:
+```bash
+cd server
+npm install
+npm start
+```
+Verify at `http://localhost:3000/api/health`.
+
+### 3. Start the React frontend (`http://localhost:5173`)
+Create `.env.local` in the project root:
+```env
+VITE_API_MODE=real
+VITE_API_BASE=/api
+```
+Then run:
 ```bash
 npm install
-npm run dev        # http://localhost:5173
+npm run dev
 ```
 
-Starts against an in-memory **mock API**, so every screen and business rule can be
-demonstrated without a database or backend.
-
-Other commands:
-
-```bash
-npm run typecheck  # TypeScript check
-npm run build      # production build into dist/
-npm run preview    # serve the built app
-```
-
-## Connect the real backend
-
-`.env.local`:
-
-```
-VITE_API_MODE=real
-VITE_API_BASE=/api       # proxied to http://localhost:3000, see vite.config.ts
-```
-
-Then implement the REST endpoints listed in `docs/API_CONTRACT.md`; the UI needs no
-changes. Each endpoint maps to an existing view or stored procedure, and the
-PostgreSQL error message must be returned as `{ "message": "..." }` so the UI can
-display it verbatim.
+*(Omit `.env.local` or set `VITE_API_MODE=mock` to run the UI standalone against the in-memory mock.)*
 
 ## What is inside
 
